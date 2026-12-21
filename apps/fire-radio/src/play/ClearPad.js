@@ -19,8 +19,19 @@ const { html, css } = elii(import.meta.url);
  * }} props
  */
 export function ClearPad({ time, animate = true, favorite, onToggleFavorite, onBack, onAgain, onShare }) {
+  // クリアの瞬間に Pad と入れ替わるボタン。直前にタップしていた指の互換 click が
+  // 新しいボタンへ当たらないよう、自分の pointerdown でだけ実行する。
   const buttons = [
-    IconButton({ icon: 'back', label: 'マップへ戻る', text: 'マップへ', border: true, shadow: true, twoTone: true, onclick: onBack }),
+    IconButton({
+      icon: 'back',
+      label: 'マップへ戻る',
+      text: 'マップへ',
+      border: true,
+      shadow: true,
+      twoTone: true,
+      instant: true,
+      onclick: onBack,
+    }),
     onAgain == null
       ? null
       : IconButton({
@@ -30,6 +41,7 @@ export function ClearPad({ time, animate = true, favorite, onToggleFavorite, onB
           border: true,
           shadow: true,
           twoTone: true,
+          instant: true,
           onclick: onAgain,
         }),
     onToggleFavorite == null
@@ -43,13 +55,23 @@ export function ClearPad({ time, animate = true, favorite, onToggleFavorite, onB
             border: true,
             shadow: true,
             twoTone: true,
+            instant: true,
             pressed: favorite,
             onclick: onToggleFavorite,
           })}
         </span>`,
     onShare == null
       ? null
-      : IconButton({ icon: 'share', label: 'シェア', text: 'シェア', border: true, shadow: true, twoTone: true, onclick: onShare }),
+      : IconButton({
+          icon: 'share',
+          label: 'シェア',
+          text: 'シェア',
+          border: true,
+          shadow: true,
+          twoTone: true,
+          instant: true,
+          onclick: onShare,
+        }),
   ].filter(Boolean);
 
   return html`
@@ -159,14 +181,17 @@ css`
     }
   }
 
+  /* 遅延中は visibility: hidden で当たり判定も消す（透明なまま ClearPad のボタンを押させない）。 */
   @keyframes clear-enter {
     from {
       opacity: 0;
+      visibility: hidden;
       transform: translateY(0.5rem);
     }
 
     to {
       opacity: 1;
+      visibility: visible;
       transform: translateY(0);
     }
   }
