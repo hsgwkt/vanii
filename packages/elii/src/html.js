@@ -5,6 +5,11 @@
  * @typedef {(name: string) => string} ClassTransform
  */
 /**
+ * @typedef {object} EventBinding
+ * @property {EventListener} handler
+ * @property {AddEventListenerOptions | boolean} [options]
+ */
+/**
  * @typedef {object} CreateHtmlOptions
  * @property {ClassTransform} [transformClass]
  */
@@ -74,7 +79,11 @@ export function createHtml(options) {
  */
 function setAttr(el, name, value, transformClass) {
   if (name.startsWith('on')) {
-    if (typeof value === 'function') setEvent(el, name.slice(2), /** @type {EventListener} */ (value));
+    if (typeof value === 'function') {
+      setEvent(el, name.slice(2), /** @type {EventBinding} */ ({ handler: value }));
+    } else if (isPlainObject(value) && typeof value.handler === 'function') {
+      setEvent(el, name.slice(2), /** @type {EventBinding} */ (value));
+    }
   } else if (name === 'ref') {
     if (typeof value === 'function') untrack(() => value(el));
   } else if (name === 'class') {
@@ -100,20 +109,20 @@ function setAttr(el, name, value, transformClass) {
   }
 }
 
-const listeners = /** @type {WeakMap<Element, Map<string, EventListener>>} */ (new WeakMap());
+const listeners = /** @type {WeakMap<Element, Map<string, EventBinding>>} */ (new WeakMap());
 
 /**
  * @param {Element} el
  * @param {string} type
- * @param {EventListener} handler
+ * @param {EventBinding} binding
  */
-function setEvent(el, type, handler) {
+function setEvent(el, type, binding) {
   let map = listeners.get(el);
   if (!map) listeners.set(el, (map = new Map()));
   const prev = map.get(type);
-  if (prev) el.removeEventListener(type, prev);
-  map.set(type, handler);
-  el.addEventListener(type, handler);
+  if (prev) el.removeEventListener(type, prev.handler, prev.options);
+  map.set(type, binding);
+  el.addEventListener(type, binding.handler, binding.options);
 }
 
 /**

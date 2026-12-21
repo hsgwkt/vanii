@@ -152,7 +152,7 @@ package.json
 | `name="…"`（quoted）           | parts が単体ならそのまま、複数なら `join('')` |
 | `name`（値なし）               | `true`                                        |
 
-1. **`on…`** → イベント（`onclick` → `click`）。関数のみ。listener は要素側の台帳（WeakMap）で差し替え、`onCleanup` では外さない
+1. **`on…`** → イベント（`onclick` → `click`）。値は関数、または `{ handler, options? }`（`options` は `addEventListener` の第3引数と同じ `capture` / `passive` / `once` など）。listener は要素側の台帳（WeakMap）に handler と options を保持して差し替え、`removeEventListener` にも前回と同じ options を渡す。`onCleanup` では外さない
 2. **`ref`** → 関数なら生成時に `untrack(() => fn(el))`。接続/切断では呼ばない。属性にはしない
 3. **`class`** → string / `Record<string, boolean>` / 配列 / null。object の各値と配列要素には Signal も使える（`{ active: isActive }` / `['base', extraSignal]`）
 4. **`style`** → string / 辞書 / null。キーが `el.style` にあればプロパティ代入（`fontSize`）、なければ `setProperty`（`font-size`、`--gap`）

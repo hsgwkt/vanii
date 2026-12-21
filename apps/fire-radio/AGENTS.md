@@ -211,6 +211,8 @@ src/
 
 ## 実装・修正の約束
 
+- 初回アクティベートのオーバーレイは `ontouchstart=${{ handler, options: { passive: false } }}` で `preventDefault()` し、iOS でタッチ後に遅れて出る互換 click を抑止する（`pointerdown` の `preventDefault()` では iOS の click は止まらない）。`blocking` は `waiting` / `sending` の間だけ
+- タイトル初期表示の自動スクロール時は `.hero-logo` / `.dock-logo` の `opacity` を `@starting-style` で 0 から始める。深い位置から始まるときは 0→0 で transition が走らず、一番上から始まるときだけ 200ms でフェードインする
 - 既存のコードや構成を尊重する必要はない。負債になる構造を引きずらず、常に最適な設計へ作り直す（最小限の修正にこだわらない）
 - 開発中（リリース前）はストレージ保存形式の変更に対する旧形式の互換・フォールバック処理を書かず、最新の形式を唯一の正とする
 - CSS のサイズ・線幅・影などは SVG 内部の座標系を除き `px` を使わず `rem` に統一する（表示サイズはルートの `font-size` で一括スケールさせる）。要素のリセットは `src/global.css` に寄せる

@@ -291,6 +291,13 @@ css`
       animation-timeline: scroll(root);
       animation-range: 4.5rem 4.6rem;
     }
+
+    @starting-style {
+      .hero-logo,
+      .dock-logo {
+        opacity: 0;
+      }
+    }
   }
 
   @keyframes logo-dock {

@@ -118,7 +118,7 @@ html`<ul>
 
 - `html` のルートは常に要素がちょうど 1 つです。
 - 一部のSVGタグ（`a` / `script` / `style` / `title`）はHTMLタグとして扱います。
-- `onclick=${fn}` → イベント
+- `onclick=${fn}` / `onclick=${{ handler: fn, options: { passive: false } }}` → イベント（`options` は `addEventListener` の第3引数）
 - `ref=${el => ...}` → 生成時に一度呼ぶ
 - `class` → string・辞書・配列。辞書の値や配列要素には Signal も使えます（例: `class=${{ active: isActive }}`）
 - `style` → string・辞書

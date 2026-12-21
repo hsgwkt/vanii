@@ -55,12 +55,22 @@ export function ActivateOverlay({ onActivate }) {
   const showCaption = computed(() => phase.get() === 'waiting' || phase.get() === 'sending');
   const showWave = computed(() => phase.get() === 'sending' || phase.get() === 'wave');
 
+  // iOS はタッチ後に互換 click が遅れて届き、blocking が外れたあとで下の UI に当たる。
+  // touchstart の既定動作を止めて、このジェスチャの click を出させない（pointerdown では止まらない）。
+  /** @param {Event} event */
+  const onTouchStart = (event) => {
+    event.preventDefault();
+  };
+
   return html`
   <div class="host">
     ${computed(() =>
       alive.get()
         ? html`
-      <div class=${{ overlay: true, dim: waiting, blocking }}>
+      <div
+        class=${{ overlay: true, dim: waiting, blocking }}
+        ontouchstart=${{ handler: onTouchStart, options: { passive: false } }}
+      >
         ${computed(() =>
           showWave.get()
             ? html`

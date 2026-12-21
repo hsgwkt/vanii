@@ -125,6 +125,14 @@ describe('html', () => {
     assert.equal(n, 1);
   });
 
+  it('accepts handler/options objects for events', () => {
+    let clicks = 0;
+    const node = /** @type {Element} */ (html`<button onclick=${{ handler: () => clicks++, options: { once: true } }}>x</button>`);
+    node.dispatchEvent(new Event('click'));
+    node.dispatchEvent(new Event('click'));
+    assert.equal(clicks, 1);
+  });
+
   it('ignores non-function onclick values', () => {
     const node = /** @type {Element} */ (html`<button onclick=${null}>x</button>`);
     assert.equal(node.hasAttribute('onclick'), false);
