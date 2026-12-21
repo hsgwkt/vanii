@@ -43,8 +43,9 @@ export function Help({ ids, start, mode }) {
     </div>`
     );
     scrolls.push(scroll);
+    const inactive = computed(() => index.get() !== i);
     return html`
-    <div class=${computed(() => ({ panel: true, inactive: index.get() !== i }))} inert=${computed(() => index.get() !== i)}>
+    <div class=${{ panel: true, inactive }} inert=${inactive}>
       <div class="header">
         <h2 class="title">${page?.title ?? ''}</h2>
       </div>

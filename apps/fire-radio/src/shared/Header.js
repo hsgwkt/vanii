@@ -14,7 +14,7 @@ const { html, css } = elii(import.meta.url);
  * @param {Spec | null} spec
  * @param {Element | null} [heading]
  * @param {(() => void) | null} [onShare]
- * @param {boolean | import('elii').Signal<boolean>} [shareDisabled]
+ * @param {import('elii').SignalProp<boolean>} [shareDisabled]
  */
 export function Header(showBack, spec, heading, onShare = null, shareDisabled = false) {
   const settings = Settings();

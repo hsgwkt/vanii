@@ -44,13 +44,7 @@ export function SuitButton({ digit, count, total, candidates, secret, memo, pres
 
   return html`
   <span
-    class=${computed(() => ({
-      suit: true,
-      red: SUIT_RED[digit],
-      secret,
-      memo: memo.get(),
-      guide: guided.get(),
-    }))}
+    class=${{ suit: true, red: SUIT_RED[digit], secret, memo, guide: guided }}
   >
     ${Button({
       pressed,

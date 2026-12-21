@@ -14,7 +14,7 @@ const digits = [1, 2, 3, 4];
  */
 export function RankBar({ selection, guided, onRank }) {
   return html`
-  <div class=${computed(() => ({ bar: true, guide: guided.get() }))} role="group" aria-label="秘密数字">
+  <div class=${{ bar: true, guide: guided }} role="group" aria-label="秘密数字">
     ${digits.map((rank) => {
       const pressed = computed(() => {
         const current = selection.get();

@@ -1,4 +1,4 @@
-import elii, { computed, isSignal } from 'elii';
+import elii, { computed, toValue } from 'elii';
 import { se } from '../../audio.js';
 
 const { html, css } = elii(import.meta.url);
@@ -12,7 +12,7 @@ const { html, css } = elii(import.meta.url);
  * @returns {HTMLButtonElement}
  */
 export function Button({ pressed, label, disabled, hidden, command, commandfor, instant = false, onclick, children }) {
-  const on = () => (isSignal(pressed) ? pressed.get() : pressed === true);
+  const on = () => toValue(pressed) === true;
 
   /** @param {PointerEvent} event */
   const handlePointerDown = (event) => {

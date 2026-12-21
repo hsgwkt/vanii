@@ -75,7 +75,7 @@ package.json
 
 ### signals
 
-`signals` の再 export（`toSignal` / `toSignals` と型 `ToSignal` / `ToSignals` / `SignalProp` / `SignalProps` を含む）。仕様は [`../signals/AGENTS.md`](../signals/AGENTS.md)。
+`signals` の再 export（`toSignal` / `toSignals` / `toValue` と型 `ToSignal` / `ToSignals` / `SignalProp` / `SignalProps` / `ToValue` を含む）。仕様は [`../signals/AGENTS.md`](../signals/AGENTS.md)。
 
 ### storage / history state
 
@@ -154,7 +154,7 @@ package.json
 
 1. **`on…`** → イベント（`onclick` → `click`）。関数のみ。listener は要素側の台帳（WeakMap）で差し替え、`onCleanup` では外さない
 2. **`ref`** → 関数なら生成時に `untrack(() => fn(el))`。接続/切断では呼ばない。属性にはしない
-3. **`class`** → string / `Record<string, boolean>` / 配列 / null
+3. **`class`** → string / `Record<string, boolean>` / 配列 / null。object の各値と配列要素には Signal も使える（`{ active: isActive }` / `['base', extraSignal]`）
 4. **`style`** → string / 辞書 / null。キーが `el.style` にあればプロパティ代入（`fontSize`）、なければ `setProperty`（`font-size`、`--gap`）
 5. **`HTMLElement` かつ `name in el`** → プロパティ代入（`value` / `checked` は現在値）
 6. **それ以外** → 属性（名前は書いたまま。null/undefined 削除、boolean は toggle）。HTML 要素では属性名が小文字化される。SVG は書いた綴りのまま `setAttribute`
@@ -167,7 +167,7 @@ package.json
 
 #### リアクティブ（html）
 
-`isSignal(value)` なら **その穴だけ** 更新。属性・子とも `effect(..., { immediate: true })`。全体の作り直しはしない。`${name.get()}` のように直値を渡した場合は追跡しない。購読の寿命は `effect` と同じ（作られた scoped 実行 / computed 再計算に載る）。
+属性は Signal かどうかにかかわらず `effect(() => setAttr(el, name, toValue(value), transformClass), { immediate: true })` で束ねる。値や `class` の object 値・配列要素に埋め込んだ Signal は effect が読み、依存が 0 なら即 dispose される。子穴は `isSignal(part)` なら **その穴だけ** effect で更新する。全体の作り直しはしない。`${name.get()}` のように直値を渡した場合は追跡しない。購読の寿命は `effect` と同じ（作られた scoped 実行 / computed 再計算に載る）。
 
 #### やらないこと（html）
 
@@ -178,6 +178,7 @@ package.json
 ## 実装メモ（内部）
 
 - html パースは `h-tag` の `build.bind(h)`。`template.innerHTML` / `cloneNode` は使わない
+- 属性バインドは `bind` を使わず全属性を `effect` で包む（`toValue(value)` → `setAttr`）。静的な属性は依存 0 の effect が即 dispose される
 - void は `<name … />` の明示形式が必須
 - 属性の複数 parts join は文字列化のみ（reactive 追跡しない）。単一引用符属性は非対応
 - `utils`（`shortHash` 含む）は公開エントリに出さない（テストや内部から直接 import）

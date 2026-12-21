@@ -81,6 +81,8 @@ export function StageSheet({
     if (key !== '') onStart(key);
   };
 
+  const standby = computed(() => !started.get());
+
   /**
    * クリック時点の現在日付でデイリーの当日判定を行い、再開・結果閲覧・新規開始を振り分ける。
    */
@@ -98,8 +100,8 @@ export function StageSheet({
 
   return html`
   <aside
-    class=${computed(() => ({ sheet: true, standby: !started.get(), reveal: started.get() }))}
-    inert=${computed(() => !started.get())}
+    class=${{ sheet: true, standby, reveal: started }}
+    inert=${standby}
     aria-label="ステージ操作パネル"
   >
     ${computed(() => {

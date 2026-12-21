@@ -1,4 +1,4 @@
-import elii, { computed } from 'elii';
+import elii from 'elii';
 import { IconButton } from '../shared/ui/IconButton.js';
 
 const { html, css } = elii(import.meta.url);
@@ -47,7 +47,7 @@ export function ClearPad({ time, animate = true, favorite, onToggleFavorite, onB
     onToggleFavorite == null
       ? null
       : html`
-        <span class=${computed(() => ({ 'fav-btn': true, on: favorite.get() }))}>
+        <span class=${{ 'fav-btn': true, on: favorite }}>
           ${IconButton({
             icon: 'favorite',
             label: 'お気に入り',

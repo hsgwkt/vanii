@@ -75,8 +75,9 @@ export default defineConfig({
 | `isSignal(value)`      | Signal 判定                                                              |
 | `toSignal(value)`      | 値でも Signal でも受け取り Signal に揃える。既に Signal ならそのまま     |
 | `toSignals(props)`     | props の各値を Signal にした新しいオブジェクトを返す（浅い）             |
+| `toValue(value)`       | Signal なら値を取り出し、そうでなければそのまま返す                      |
 
-`toSignal` / `toSignals` と型 `ToSignal` / `ToSignals` / `SignalProp` / `SignalProps` は `signals` の再 export です。生値は新しい `state` になり、既存の Signal はそのまま使われます。
+`toSignal` / `toSignals` / `toValue` と型 `ToSignal` / `ToSignals` / `SignalProp` / `SignalProps` / `ToValue` は `signals` の再 export です。`toSignal` は生値を新しい `state` にし、既存の Signal はそのまま使われます。`toValue` は Signal なら `.get()`、それ以外はそのまま返します。
 
 ### storage / history state
 
@@ -119,8 +120,9 @@ html`<ul>
 - 一部のSVGタグ（`a` / `script` / `style` / `title`）はHTMLタグとして扱います。
 - `onclick=${fn}` → イベント
 - `ref=${el => ...}` → 生成時に一度呼ぶ
-- `class` / `style` → string・辞書・配列など
+- `class` → string・辞書・配列。辞書の値や配列要素には Signal も使えます（例: `class=${{ active: isActive }}`）
+- `style` → string・辞書
 - `className(name)` → その名空間で変換した class 名を返す。変換済みの名前は別の `elii` インスタンスでも二重変換しない
 - それ以外 → プロパティまたは属性
 
-`${signal}` の穴だけが更新されます。`${signal.get()}` のように直値を渡すと追跡しません。
+`${signal}` の穴だけが更新されます。`${signal.get()}` のように直値を渡すと追跡しません。`class` の辞書値・配列要素に埋め込んだ Signal も、その class 属性の更新として追跡されます。

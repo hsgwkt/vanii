@@ -174,6 +174,7 @@ export function effect(fn, options) {
     clearDeps();
     run();
     for (const dep of deps) dep.subs.add(queueTask);
+    if (deps.size === 0) dispose();
   };
 
   const dispose = () => {
@@ -185,7 +186,7 @@ export function effect(fn, options) {
   if (options?.immediate) task();
   else queueTask();
 
-  onCleanup(dispose);
+  if (!ended) onCleanup(dispose);
 
   return dispose;
 }

@@ -358,7 +358,7 @@ type RouteState = {
 type CloudCorner = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
 
 type ButtonProps = {
-  pressed?: boolean | import('elii').Signal<boolean>;
+  pressed?: import('elii').SignalProp<boolean>;
   label?: unknown;
   disabled?: unknown;
   hidden?: unknown;
@@ -398,11 +398,11 @@ type IconOptions = {
 type IconButtonProps = {
   icon: IconName;
   label: string;
-  text?: string | import('elii').Signal<string>;
+  text?: import('elii').SignalProp<string>;
   border?: boolean;
   shadow?: boolean;
   twoTone?: boolean;
-  pressed?: boolean | import('elii').Signal<boolean>;
+  pressed?: import('elii').SignalProp<boolean>;
   disabled?: unknown;
   hidden?: unknown;
   command?: string;

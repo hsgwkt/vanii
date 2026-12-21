@@ -1,4 +1,4 @@
-import elii, { computed } from 'elii';
+import elii from 'elii';
 
 const { html, css } = elii(import.meta.url);
 
@@ -10,7 +10,7 @@ const { html, css } = elii(import.meta.url);
  */
 export function Background(solved) {
   return html`
-  <div class=${computed(() => ({ background: true, solved: solved?.get() === true }))} aria-hidden="true">
+  <div class=${{ background: true, solved }} aria-hidden="true">
     <div class="grid"></div>
     <div class="ring"></div>
     <div class="ring dashed"></div>

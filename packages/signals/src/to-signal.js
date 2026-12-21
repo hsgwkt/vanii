@@ -1,4 +1,4 @@
-/** @import { ToSignal, ToSignals } from "./types.js" */
+/** @import { ToSignal, ToSignals, ToValue } from "./types.js" */
 import { isSignal, state } from './signal.js';
 
 /**
@@ -27,4 +27,16 @@ export function toSignals(props) {
     result[key] = toSignal(value);
   }
   return /** @type {ToSignals<T>} */ (result);
+}
+
+/**
+ * Signal なら値を取り出し、そうでなければそのまま返す。
+ * effect / computed の中では `.get()` と同じように依存を集める。
+ *
+ * @template T
+ * @param {T} value
+ * @returns {ToValue<T>}
+ */
+export function toValue(value) {
+  return /** @type {ToValue<T>} */ (isSignal(value) ? value.get() : value);
 }

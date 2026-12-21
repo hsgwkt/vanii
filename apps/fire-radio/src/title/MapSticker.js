@@ -1,4 +1,4 @@
-import elii, { computed } from 'elii';
+import elii from 'elii';
 
 const { html, css } = elii(import.meta.url);
 
@@ -216,7 +216,7 @@ const STICKER_SVGS = {
   // ── 万能装飾 ──
   compass: (active) => html`
   <svg
-    class=${active == null ? 'sticker' : computed(() => ({ sticker: true, 'compass-active': active.get() }))}
+    class=${{ sticker: true, 'compass-active': active }}
     viewBox="0 0 68 68"
     aria-hidden="true"
   >

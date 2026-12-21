@@ -19,6 +19,7 @@ import elii, {
   state,
   toSignal,
   toSignals,
+  toValue,
   untrack,
 } from './index.js';
 import { shortHash } from './utils.js';
@@ -56,6 +57,7 @@ describe('index', () => {
     assert.equal(typeof isSignal, 'function');
     assert.equal(typeof toSignal, 'function');
     assert.equal(typeof toSignals, 'function');
+    assert.equal(typeof toValue, 'function');
     assert.equal(typeof each, 'function');
     assert.equal(typeof localStorageSignal, 'function');
     assert.equal(typeof sessionStorageSignal, 'function');

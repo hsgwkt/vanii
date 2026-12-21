@@ -61,7 +61,7 @@ function actionRow({ input, selection, memoOn, guides, assist, memo, onUndo, onH
             icon: 'memo',
             label: 'メモ',
             text: computed(() => (memoOn.get() ? 'メモ ON' : 'メモ OFF')),
-            pressed: computed(() => memoOn.get()),
+            pressed: memoOn,
             onclick: onMemo,
           })
         : null
@@ -74,9 +74,9 @@ function actionRow({ input, selection, memoOn, guides, assist, memo, onUndo, onH
  * @param {{
  *   icon: ToolIconName,
  *   label: string,
- *   text: string | import('elii').Signal<string>,
- *   pressed?: boolean | import('elii').Signal<boolean>,
- *   disabled?: boolean | import('elii').Signal<boolean>,
+ *   text: import('elii').SignalProp<string>,
+ *   pressed?: import('elii').SignalProp<boolean>,
+ *   disabled?: import('elii').SignalProp<boolean>,
  *   onclick: () => void,
  * }} props
  */

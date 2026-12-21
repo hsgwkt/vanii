@@ -239,6 +239,56 @@ describe('effect', () => {
     assert.deepEqual(values, [0, 2]);
   });
 
+  it('disposes itself after a run with no dependencies', async () => {
+    let runs = 0;
+    const log = /** @type {string[]} */ ([]);
+    const dispose = effect(() => {
+      runs++;
+      onCleanup(() => log.push('clean'));
+    });
+    assert.equal(runs, 0);
+    await tick();
+    assert.equal(runs, 1);
+    assert.deepEqual(log, ['clean']);
+    dispose();
+    assert.deepEqual(log, ['clean']);
+  });
+
+  it('disposes an immediate dependency-free effect synchronously', () => {
+    let runs = 0;
+    let cleaned = 0;
+    const dispose = effect(
+      () => {
+        runs++;
+        onCleanup(() => cleaned++);
+      },
+      { immediate: true },
+    );
+    assert.equal(runs, 1);
+    assert.equal(cleaned, 1);
+    dispose();
+    assert.equal(cleaned, 1);
+  });
+
+  it('disposes after a re-run that no longer reads any signal', async () => {
+    const count = state(0);
+    const log = /** @type {string[]} */ ([]);
+    let runs = 0;
+    effect(() => {
+      runs++;
+      if (runs === 1) count.get();
+      else onCleanup(() => log.push('clean'));
+    });
+    await tick();
+    count.set(1);
+    await tick();
+    assert.equal(runs, 2);
+    assert.deepEqual(log, ['clean']);
+    count.set(2);
+    await tick();
+    assert.equal(runs, 2);
+  });
+
   it('runs onCleanup before re-run and on dispose', async () => {
     const count = state(0);
     const log = /** @type {string[]} */ ([]);

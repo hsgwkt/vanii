@@ -1,7 +1,7 @@
 /** @import { Signal } from "./index.js" */
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { computed, effect, isSignal, state, toSignal, toSignals } from './index.js';
+import { computed, effect, isSignal, state, toSignal, toSignals, toValue } from './index.js';
 
 /**
  * @returns {Promise<void>}
@@ -123,5 +123,63 @@ describe('toSignals', () => {
     /** @type {Signal<string | undefined> | undefined} */
     const a = resolved.a;
     assert.equal(a, undefined);
+  });
+});
+
+describe('toValue', () => {
+  it('returns plain values as-is', () => {
+    const fn = () => 1;
+    for (const value of [0, false, '', null, undefined, fn]) {
+      assert.equal(toValue(value), value);
+    }
+  });
+
+  it('reads the current value of a signal or computed', () => {
+    const source = state(1);
+    assert.equal(toValue(source), 1);
+    source.set(2);
+    assert.equal(toValue(source), 2);
+    const doubled = computed(() => source.get() * 2);
+    assert.equal(toValue(doubled), 4);
+  });
+
+  it('collects dependencies when read inside an effect', async () => {
+    const source = state(0);
+    const seen = /** @type {number[]} */ ([]);
+    const stop = effect(
+      () => {
+        seen.push(toValue(source));
+      },
+      { immediate: true },
+    );
+    source.set(1);
+    await tick();
+    stop();
+    assert.deepEqual(seen, [0, 1]);
+  });
+
+  it('does not subscribe when read outside a reactive context', () => {
+    const source = state(0);
+    assert.equal(toValue(source), 0);
+    source.set(1);
+    assert.equal(toValue(source), 1);
+  });
+
+  it('infers plain, signal, and union value types', () => {
+    const plain = toValue('x');
+    /** @type {string} */
+    const typedPlain = plain;
+    const source = state(1);
+    const typedSignal = toValue(source);
+    /** @type {number} */
+    const resolved = typedSignal;
+    /** @type {string | Signal<string>} */
+    const maybe = 'a';
+    const fromMaybe = toValue(maybe);
+    /** @type {string} */
+    const typedMaybe = fromMaybe;
+    assert.equal(typedPlain, 'x');
+    assert.equal(resolved, 1);
+    assert.equal(typedMaybe, 'a');
   });
 });

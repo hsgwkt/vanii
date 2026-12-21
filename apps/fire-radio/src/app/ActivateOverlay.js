@@ -60,7 +60,7 @@ export function ActivateOverlay({ onActivate }) {
     ${computed(() =>
       alive.get()
         ? html`
-      <div class=${computed(() => ({ overlay: true, dim: waiting.get(), blocking: blocking.get() }))}>
+      <div class=${{ overlay: true, dim: waiting, blocking }}>
         ${computed(() =>
           showWave.get()
             ? html`
@@ -73,7 +73,7 @@ export function ActivateOverlay({ onActivate }) {
           showCaption.get()
             ? html`
               <div class="caption-anchor">
-                <span class=${computed(() => ({ caption: true, out: sending.get() }))}>
+                <span class=${{ caption: true, out: sending }}>
                   <span class="label">PUSH TO TUNE IN</span>
                 </span>
               </div>`

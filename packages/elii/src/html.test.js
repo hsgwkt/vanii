@@ -212,6 +212,52 @@ describe('html', () => {
     assert.equal(c.className, 'p q');
   });
 
+  it('tracks signals inside class objects and arrays', async () => {
+    const active = state(true);
+    const tone = state('loud');
+    const muted = state(false);
+    const node = /** @type {Element} */ (html`<div class=${{ active, tone, muted }}></div>`);
+    assert.equal(node.className, 'active tone');
+    active.set(false);
+    tone.set('');
+    await tick();
+    assert.equal(node.className, '');
+
+    const extra = state('extra');
+    const list = /** @type {Element} */ (html`<p class=${['base', extra, [state('nested')]]}></p>`);
+    assert.equal(list.className, 'base extra nested');
+    extra.set('next');
+    await tick();
+    assert.equal(list.className, 'base next nested');
+  });
+
+  it('tracks nested signals reached through a class signal', async () => {
+    const active = state(true);
+    const cls = state(/** @type {Record<string, unknown>} */ ({ active }));
+    const node = /** @type {Element} */ (html`<div class=${cls}></div>`);
+    assert.equal(node.className, 'active');
+    active.set(false);
+    await tick();
+    assert.equal(node.className, '');
+    cls.set({ active: state(true) });
+    await tick();
+    assert.equal(node.className, 'active');
+  });
+
+  it('owns class signal effects via scope cleanup', async () => {
+    const active = state(true);
+    let node = /** @type {Element} */ (/** @type {unknown} */ (undefined));
+    const scoped = scope(() => {
+      node = html`<span class=${{ active }}></span>`;
+    });
+    scoped();
+    assert.equal(node.className, 'active');
+    cleanup(scoped);
+    active.set(false);
+    await tick();
+    assert.equal(node.className, 'active');
+  });
+
   it('handles style special cases', () => {
     const a = /** @type {HTMLElement} */ (html`<div style=${'color: red'}></div>`);
     assert.match(a.style.cssText, /red/);

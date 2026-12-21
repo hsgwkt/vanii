@@ -5,14 +5,11 @@
  * @typedef {(name: string) => string} ClassTransform
  */
 /**
- * @typedef {(v: unknown) => void} Apply
- */
-/**
  * @typedef {object} CreateHtmlOptions
  * @property {ClassTransform} [transformClass]
  */
 import { build } from 'h-tag';
-import { effect, isSignal, untrack } from 'signals';
+import { effect, isSignal, toValue, untrack } from 'signals';
 import { isPlainObject, moveBefore } from './utils.js';
 export const html = createHtml();
 
@@ -61,20 +58,12 @@ export function createHtml(options) {
     const tag = String(type);
     const isSvg = svgTags.includes(tag) || /.[A-Z]/.test(tag);
     const el = isSvg ? document.createElementNS('http://www.w3.org/2000/svg', tag) : document.createElement(tag);
-    for (const [name, value] of Object.entries(props)) bind(value, (v) => setAttr(el, name, v, transformClass));
+    for (const [name, value] of Object.entries(props)) {
+      effect(() => setAttr(el, name, toValue(value), transformClass), { immediate: true });
+    }
     appendPart(el, null, children);
     return el;
   });
-}
-
-/**
- * @param {unknown} value
- * @param {Apply} apply
- * @returns {void}
- */
-function bind(value, apply) {
-  if (isSignal(value)) effect(() => apply(value.get()), { immediate: true });
-  else apply(value);
 }
 
 /**
@@ -133,8 +122,8 @@ function setEvent(el, type, handler) {
  */
 function classTokens(value) {
   if (typeof value === 'string') return value.split(/\s+/).filter(Boolean);
-  if (Array.isArray(value)) return value.flatMap(classTokens);
-  if (isPlainObject(value)) return Object.keys(value).filter((key) => value[key]);
+  if (Array.isArray(value)) return value.flatMap((v) => classTokens(toValue(v)));
+  if (isPlainObject(value)) return Object.keys(value).filter((key) => toValue(value[key]));
   return [];
 }
 

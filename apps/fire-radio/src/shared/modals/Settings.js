@@ -106,7 +106,7 @@ export function Settings() {
                 ${supportItems.map((item, i) => {
                   const checked = computed(() => supportIndex.get() === i);
                   return html`
-                  <label class=${computed(() => ({ 'radio-opt': true, checked: checked.get() }))}>
+                  <label class=${{ 'radio-opt': true, checked }}>
                     <input
                       class="radio-input"
                       type="radio"
