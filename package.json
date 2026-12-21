@@ -1,0 +1,24 @@
+{
+  "name": "vanii",
+  "private": true,
+  "license": "ISC",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit && npm run typecheck --workspaces --if-present",
+    "test": "npm test --workspaces --if-present",
+    "dev": "server . --allow index.html --allow \"packages/**\" --allow \"apps/**\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "update": "npx npm-check-updates -ws --root -i"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "happy-dom": "^21.0.4",
+    "prettier": "^3.9.10",
+    "typescript": "^7.0.2"
+  }
+}

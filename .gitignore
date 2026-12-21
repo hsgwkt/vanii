@@ -1,0 +1,20 @@
+node_modules/
+dist/
+*.log
+.env
+.env.*
+
+# Browser verification
+.browser-output/
+
+# macOS
+.DS_Store
+._*
+
+# Windows
+thumbs.db
+desktop.ini
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*

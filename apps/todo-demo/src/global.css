@@ -1,0 +1,15 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  color: #1a2b2e;
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, #c8ebe4 0%, transparent 55%),
+    radial-gradient(ellipse 70% 45% at 100% 0%, #dce8f5 0%, transparent 50%), #f3f6f4;
+}

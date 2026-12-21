@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "ES2025",
+    "lib": ["ES2025", "DOM", "WebWorker"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "paths": {
+      "elii": ["./packages/elii/src/index.d.ts"],
+      "elii/vite": ["./packages/elii/src/vite.js"],
+      "signals": ["./packages/signals/src/index.d.ts"],
+      "h-tag": ["./packages/h-tag/src/index.d.ts"],
+      "ts-strip": ["./packages/ts-strip/src/index.d.ts"],
+      "asset-pack": ["./packages/asset-pack/src/index.d.ts"],
+      "asset-pack/build": ["./packages/asset-pack/src/build.js"],
+      "sound": ["./packages/sound/src/index.d.ts"],
+      "app-state": ["./packages/app-state/src/index.d.ts"]
+    },
+    "allowJs": true,
+    "checkJs": true
+  },
+  "include": ["packages/**/*.ts", "packages/**/*.js", "apps/**/*.ts", "apps/**/*.js"],
+  "exclude": ["apps/fire-radio"]
+}
