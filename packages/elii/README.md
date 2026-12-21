@@ -55,6 +55,8 @@ export default defineConfig({
 
 インスタンスの signal は、それを使う最も浅い親で作ります。子へは引数で渡し、操作は関数で渡します。global に置くのは、画面をまたぐもの、離れた箇所から触るもの、`history.state` や `localStorage` と結びつくものだけです。
 
+後から変えたい prop は Signal で渡します。コンポーネント側が生値も受け取れるようにするなら、`toSignal` / `toSignals` で Signal に揃えます（既に Signal ならそのまま使われます）。
+
 ## API
 
 ### signals
@@ -71,6 +73,10 @@ export default defineConfig({
 | `onCleanup(fn)`        | 現在の scoped 実行に掃除を登録（実行時は untrack）                       |
 | `untrack(fn)`          | 購読・依存を集めずに実行                                                 |
 | `isSignal(value)`      | Signal 判定                                                              |
+| `toSignal(value)`      | 値でも Signal でも受け取り Signal に揃える。既に Signal ならそのまま     |
+| `toSignals(props)`     | props の各値を Signal にした新しいオブジェクトを返す（浅い）             |
+
+`toSignal` / `toSignals` と型 `ToSignal` / `ToSignals` / `SignalProp` / `SignalProps` は `signals` の再 export です。生値は新しい `state` になり、既存の Signal はそのまま使われます。
 
 ### storage / history state
 

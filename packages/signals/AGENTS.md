@@ -5,7 +5,7 @@ AI / 開発継続用のメモ。**対外ドキュメントは [`README.md`](./RE
 ## 目的
 
 - DOM 非依存の最小 signals。ランタイム依存なし
-- npm レジストリ公開はしない。エントリは `signals`（`src/index.js` + `src/index.d.ts`。実装は `src/signal.js`）
+- npm レジストリ公開はしない。エントリは `signals`（`src/index.js` + `src/index.d.ts`。実装は `src/signal.js` / `src/to-signal.js`）
 - 実装の簡易さを優先。使わない機能は足さない
 
 ## やらないこと
@@ -18,11 +18,13 @@ AI / 開発継続用のメモ。**対外ドキュメントは [`README.md`](./RE
 ## レイアウト
 
 ```
-src/index.js        # 公開エントリ（signal.js の再 export）
+src/index.js        # 公開エントリ（signal.js / to-signal.js の再 export）
 src/index.d.ts      # 関数と公開型の再 export
-src/signal.js       # 実装
-src/types.d.ts      # Signal など実行しない型（SignalConfig / SignalContext は内部）
+src/signal.js       # state / computed / effect / scope などの実装
+src/to-signal.js    # toSignal / toSignals
+src/types.d.ts      # Signal や toSignal 系の型（SignalConfig / SignalContext は内部）
 src/index.test.js
+src/to-signal.test.js
 package.json
 ```
 
@@ -38,9 +40,20 @@ package.json
 | `onCleanup(fn)`        | 現在の scoped 実行（effect / `scope(fn)` の呼び出し中、computed の再計算中）に掃除を登録。外は no-op。実行時は `untrack`                                        |
 | `untrack(fn)`          | effect 購読も computed 依存も集めない                                                                                                                           |
 | `isSignal(value)`      | Signal 判定（型ガード。`WeakSet`）                                                                                                                              |
+| `toSignal(value)`      | 値または Signal を Signal に揃える。既に Signal なら同じものを返し、それ以外は `state(value)`                                                                   |
+| `toSignals(props)`     | props の各値を `toSignal` した新しいオブジェクトを返す（浅い、入力を変更しない）                                                                                |
 | `Signal`（型のみ）     | `{ get, set }`。値としては出さない。内部は `SignalContext` をクロージャで保持し、依存グラフは Context 同士で繋ぐ                                                |
 
 参考モデルは signals（Preact 等）。命名は短く簡易さ優先。`elii` からも同じ API を再 export する。
+
+### toSignal / toSignals
+
+- `toSignal(value)` は `isSignal(value)` なら同じ Signal を返す。それ以外は新しい `state(value)` を作る（scope には載らない。`.set()` はその signal にだけ効く）
+- `toSignals(props)` は `Object.entries(props)` の各値を `toSignal` した新しいオブジェクトを返す。入力を変更せず、ネストは変換しない
+- キーが無い optional prop は結果にもキーが無い。明示的に `undefined` を渡した場合はキーがあるので `state(undefined)` になる
+- 型 `ToSignal<T>` / `ToSignals<T>` / `SignalProp<T>` / `SignalProps<T>` を公開する。`SignalValue<T> = T extends Signal<infer U> ? U : T` で Signal を 1 層だけ剥がす（`ToSignal<Signal<Input>>` は `Signal<Input>`）。`SignalValue` は export しない
+- `ToSignals` は optional を保ち、`a?: string` は `a?: Signal<string | undefined>` になる。`SignalProp<T>` は `T | ToSignal<T>`
+- `elii` からも関数と型を再 export する
 
 ### モデル
 

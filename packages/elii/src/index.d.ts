@@ -1,5 +1,5 @@
-export { cleanup, computed, effect, isSignal, onCleanup, scope, state, untrack } from 'signals';
-export type { EffectOptions, Signal, SignalOptions } from 'signals';
+export { cleanup, computed, effect, isSignal, onCleanup, scope, state, toSignal, toSignals, untrack } from 'signals';
+export type { EffectOptions, Signal, SignalOptions, SignalProp, SignalProps, ToSignal, ToSignals } from 'signals';
 export { each } from './each.js';
 export type { EachKeyFn, EachMapFn } from './each.js';
 export { historyStateSignal, localStorageSignal, sessionStorageSignal } from './storage-signal.js';

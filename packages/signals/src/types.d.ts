@@ -23,6 +23,13 @@ export interface Signal<T = any> {
   set(value: T): void;
 }
 
+type SignalValue<T> = T extends Signal<infer U> ? U : T;
+
+export type ToSignal<T> = Signal<SignalValue<T>>;
+export type SignalProp<T> = T | ToSignal<T>;
+export type ToSignals<T> = { [K in keyof T]: ToSignal<T[K]> };
+export type SignalProps<T> = { [K in keyof T]: SignalProp<T[K]> };
+
 export interface SignalContext<T = any> {
   value: T;
   get: Getter<T> | null;

@@ -28,5 +28,9 @@ import { state, computed, effect, isSignal } from 'signals'
 | `onCleanup(fn)`        | 現在の scoped 実行に掃除を登録（実行時は untrack）                       |
 | `untrack(fn)`          | 購読・依存を集めずに実行                                                 |
 | `isSignal(value)`      | Signal 判定                                                              |
+| `toSignal(value)`      | 値でも Signal でも受け取り Signal に揃える。既に Signal ならそのまま     |
+| `toSignals(props)`     | props の各値を Signal にした新しいオブジェクトを返す（浅い）             |
 
 値の代入は直値のみです（`.set(value)`）。オブジェクトの中身の変更は追わないので、変更は新しい参照で `set` します（例: `user.set({ ...user.get(), name: 'b' })`）。
+
+`toSignal` は Signal でない値を新しい `state` で包みます。`toSignals` はそれを各キーに適用した新しいオブジェクトを返します（入力を変更せず、ネストは変換しません）。型 `ToSignal` / `ToSignals` / `SignalProp` / `SignalProps` も export します。

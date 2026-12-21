@@ -17,6 +17,8 @@ import elii, {
   scope,
   sessionStorageSignal,
   state,
+  toSignal,
+  toSignals,
   untrack,
 } from './index.js';
 import { shortHash } from './utils.js';
@@ -52,6 +54,8 @@ describe('index', () => {
     assert.equal(typeof onCleanup, 'function');
     assert.equal(typeof untrack, 'function');
     assert.equal(typeof isSignal, 'function');
+    assert.equal(typeof toSignal, 'function');
+    assert.equal(typeof toSignals, 'function');
     assert.equal(typeof each, 'function');
     assert.equal(typeof localStorageSignal, 'function');
     assert.equal(typeof sessionStorageSignal, 'function');

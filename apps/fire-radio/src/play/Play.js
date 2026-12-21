@@ -37,7 +37,7 @@ import { generatePuzzleInWorker } from './generate-worker.js';
 import { createHint, HintNote } from './HintNote.js';
 import { Pad } from './Pad.js';
 import { Photo } from './Photo.js';
-import { boardViewOf, playPhase } from './phase.js';
+import { playPhase } from './phase.js';
 import { generateShareCardFile } from './share-card.js';
 import { registerFireRadioTools } from './webmcp.js';
 
@@ -104,10 +104,6 @@ export function Play({ stage, seed, review = null }, screenReady) {
       solved: real != null && boardSolved(real.completed, input.get().cells),
     });
   });
-
-  // 局面が play → clear / review に変わっても盤面スロットの DOM を作り直さない。
-  // 作り直すと CSS random() のスートの傾き・ズレが要素ごとに再抽選される。
-  const boardView = computed(() => boardViewOf(screenReady.get(), phase.get()));
 
   let sharing = false;
   const onShare = canShare()
@@ -535,10 +531,10 @@ export function Play({ stage, seed, review = null }, screenReady) {
         seed,
         inert,
         board: computed(() => {
-          const view = boardView.get();
-          if (view === 'none') return null;
-          if (view === 'failed') return BoardSkeleton({ failed: true });
-          if (view === 'tuning') return BoardSkeleton();
+          if (!screenReady.get()) return null;
+          const current = phase.get();
+          if (current === 'failed') return BoardSkeleton({ failed: true });
+          if (current === 'tuning') return BoardSkeleton();
           return html`
           <div class="board-enter">
             ${untrack(() =>

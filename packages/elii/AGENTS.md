@@ -62,6 +62,7 @@ package.json
 ### 引数と global
 
 - 親から子へは引数で渡す。操作は関数で渡す
+- 後から変わる prop は Signal で渡す。コンポーネント側が生値も受けるなら `toSignal(value)` / `toSignals(props)` で Signal に揃える（既に Signal ならそのまま）
 - global に置くのは、次のどれかに当てはまるものだけ。画面をまたぐ、または寿命が画面より長い。離れた複数のコンポーネントから触られ、引数で運ぶと中継が増えるだけになる。外部システムと結びつく（`history.state`、`localStorage`）
 - 迷ったら次で決める。「その画面に入り直したら捨てたいか」（捨てたいならコンポーネント）。「引数で運ぶと中継するだけの層が増えるか」（増えるなら global）
 
@@ -74,7 +75,7 @@ package.json
 
 ### signals
 
-`signals` の再 export。仕様は [`../signals/AGENTS.md`](../signals/AGENTS.md)。
+`signals` の再 export（`toSignal` / `toSignals` と型 `ToSignal` / `ToSignals` / `SignalProp` / `SignalProps` を含む）。仕様は [`../signals/AGENTS.md`](../signals/AGENTS.md)。
 
 ### storage / history state
 

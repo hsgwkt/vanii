@@ -132,8 +132,8 @@ src/
     terrain.test.js # レイアウト圧縮・エリア展開（リンク＆ステッカー連動）・マーカー＆曲線リンクジオメトリの確認
   play/           # プレイ画面
     Play.js       # プレイ画面。stage / spec、対局状態と入力、生成、実プレイ時間計測、進捗・履歴記録、共有、エリア別カラーテーマ適用、レイアウト（タイトルと同じ 3 行グリッドへ本文を重ね、縦は上下余白、横は 2 カラムを上下中央揃え。Photo と Pad / ClearPad / ErrorPad の状態切替、クリア時のみ全幅貫通の ClearWave を .page 直下の背面層へ重ねる。生成中・screenReady 前は盤面とパッドを控え、タイマー・導入ヘルプも開始まで保留）を持つ。局面は phase.js。保存の復元・記録と完成時の削除。ヒントは HintNote.js、導入ヘルプは Help.js に分ける
-    phase.js      # プレイ画面の局面。tuning / failed / play / clear / review のどれか一つ。生成失敗が先、未生成は tuning、結果閲覧は完成より先。遷移の screenReady は含まない。boardViewOf は盤面スロットの粗い区分（none / tuning / failed / board）で、play → clear / review では 'board' のまま。Play はこれだけを購読して盤面 DOM を作り直さない（スートの CSS random() の傾き・ズレを再抽選させない）
-    phase.test.js # 局面の優先順と、クリア・結果閲覧で盤面スロットの区分が変わらないことの確認
+    phase.js      # プレイ画面の局面。tuning / failed / play / clear / review のどれか一つ。生成失敗が先、未生成は tuning、結果閲覧は完成より先。遷移の screenReady は含まない
+    phase.test.js # 局面の優先順の確認
     Photo.js      # ポラロイド盤面の塊。上フチのルール付箋（Rules、付箋なしでも 1 行分の領域を常時確保）、白枠とテーマ影、写真内の風景（Sky）、クリア瞬間の薄い白フラッシュ（--grid-line 連動・460ms）、下キャプション（StageTitle）、クリア時の押印（stamp）、ヒント付箋（hint）を持ち、盤面は board スロットで受ける
     ClearPad.js   # クリア後の操作段。タイム有効時のみ白マーカー下線付きの TIME / BEST、全幅貫通波線（ClearWave）の位置アンカー、上下極薄ツートンのツールボタン（マップへ・もう一問・お気に入り〔チュートリアル以外、トグルでハートあせた朱単色〕・シェア）を並べる
     ClearWave.js  # クリア時（ON AIR）のみ画面左端〜右端まで突き抜ける 1 本の細めシンプル白ゆる波（固定ピッチ・超チル）。Play の .page 直下（背景より前・ポラロイド／操作段より背面の z-index: 1）に置き、ClearPad の .wave-anchor（anchor-name: --wave）の Y 中心へ CSS アンカーで揃える
