@@ -4,9 +4,10 @@
 
 ## アプリ（`apps/`）
 
-| アプリ                          | 役割                 |
-| ------------------------------- | -------------------- |
-| [`todo-demo`](./apps/todo-demo) | `elii` の検証用 Todo |
+| アプリ                            | 役割                 |
+| --------------------------------- | -------------------- |
+| [`fire-radio`](./apps/fire-radio) | FIRE RADIO           |
+| [`todo-demo`](./apps/todo-demo)   | `elii` の検証用 Todo |
 
 ## ライブラリ（`packages/`）
 

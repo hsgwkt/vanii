@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>FIRE RADIO</title>
+    <meta name="description" content="♠ ♥ ♦ ♣ で空を埋める、アレンジルールのミニ数独パズル。" />
+    <meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1,minimum-scale=1,maximum-scale=1" />
+    <meta name="color-scheme" content="light only" />
+    <meta name="theme-color" content="#bacced" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FIRE RADIO" />
+    <meta property="og:title" content="FIRE RADIO" />
+    <meta property="og:description" content="♠ ♥ ♦ ♣ で空を埋める、アレンジルールのミニ数独パズル。" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:url" content="https://hsgwkt.github.io/vanii/fire-radio/" />
+    <meta property="og:image" content="https://hsgwkt.github.io/vanii/fire-radio/ogp.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="FIRE RADIO — ♠ ♥ ♦ ♣ で空を埋めるミニ数独パズル" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FIRE RADIO" />
+    <meta name="twitter:description" content="♠ ♥ ♦ ♣ で空を埋める、アレンジルールのミニ数独パズル。" />
+    <meta name="twitter:image" content="https://hsgwkt.github.io/vanii/fire-radio/ogp.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Stick+No+Bills:wght@600&family=Yusei+Magic&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/global.css" />
+  </head>
+  <script type="importmap" data-vite-remove>
+    {
+      "imports": {
+        "elii": "../../packages/elii/src/index.js",
+        "signals": "../../packages/signals/src/index.js",
+        "h-tag": "../../packages/h-tag/src/index.js",
+        "asset-pack": "../../packages/asset-pack/src/index.js",
+        "sound": "../../packages/sound/src/index.js",
+        "app-state": "../../packages/app-state/src/index.js"
+      }
+    }
+  </script>
+  <body>
+    <noscript id="unsupported">
+      <h2>ご利用のブラウザはサポートされていないか、JavaScript が無効です</h2>
+    </noscript>
+    <script type="module">
+      if ('command' in HTMLButtonElement.prototype) import('./src/main.js');
+      else document.body.innerHTML = unsupported.textContent;
+    </script>
+    <script nomodule>
+      document.body.innerHTML = unsupported.textContent;
+    </script>
+  </body>
+</html>

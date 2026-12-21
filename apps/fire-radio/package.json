@@ -1,0 +1,22 @@
+{
+  "name": "fire-radio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "publish:prepare": "node scripts/publish-prepare.mjs",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test src/**/*.test.js"
+  },
+  "dependencies": {
+    "app-state": "*",
+    "asset-pack": "*",
+    "elii": "*",
+    "sound": "*"
+  },
+  "devDependencies": {
+    "vite": "^8.3.5"
+  }
+}

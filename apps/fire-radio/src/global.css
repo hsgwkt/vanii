@@ -1,0 +1,257 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img,
+picture,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+svg {
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+dialog {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overscroll-behavior: none;
+}
+
+html {
+  scrollbar-gutter: stable;
+  overflow-x: hidden;
+  /* DOM 差し替え時に Scroll Anchoring でスクロール位置が飛ぶのを防ぐ。 */
+  overflow-anchor: none;
+  /* 表示サイズはここだけで決める。画面の短辺に比例して大きくし、上限は設けない。 */
+  font-size: calc(14px + 1.4svmin);
+  --select: #20c997;
+  --select-edge: #15946d;
+  --select-marker: rgb(24 194 140 / 0.54);
+  --guide-white: #fffce8;
+  --guide-border: #c79a38;
+  --guide-shadow: #d4b252;
+  --guide-marker: rgb(255 224 36 / 0.58);
+  --hint-marker: rgb(255 224 36 / 0.68);
+  --conflict-marker: rgb(238 36 32 / 0.62);
+  --border: #6373a3;
+  --sky-mid: #baaade;
+  --note-bg: #fff3a8;
+  --note-shadow: #c5cee2;
+  --grid-size: 1.5rem;
+  --font-hand: 'Yusei Magic', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+  --font-ui: system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', Meiryo, sans-serif;
+  --font-print: 'Stick No Bills', 'Yusei Magic', sans-serif;
+  --vt-dur: 360ms;
+  --vt-n: 5;
+  --vt-ring-dur: calc(var(--vt-dur) * 0.62);
+  --vt-step: calc(var(--vt-dur) * 0.38 / 4);
+}
+
+body {
+  background-color: #fff;
+  font-family: var(--font-hand);
+  font-weight: 400;
+  line-height: 1;
+  text-autospace: normal;
+  color: var(--border);
+  overflow-wrap: anywhere;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  cursor: default;
+  min-height: 100vh;
+}
+
+/* ===== 画面遷移（View Transitions API：中央からの空配色同心円） ===== */
+.vt-ring {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  view-transition-class: vt-ring;
+}
+
+::view-transition-group(root) {
+  animation: none;
+  z-index: 10;
+}
+
+::view-transition-old(root) {
+  mix-blend-mode: normal;
+  animation: none;
+}
+
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: vt-root-in calc(var(--vt-dur) * 0.42) ease-in-out calc(var(--vt-dur) * 0.28) both;
+}
+
+::view-transition-group(*.vt-ring) {
+  animation: none;
+}
+
+::view-transition-group(vt-ring-0) {
+  z-index: 38;
+}
+::view-transition-group(vt-ring-1) {
+  z-index: 37;
+}
+::view-transition-group(vt-ring-2) {
+  z-index: 36;
+}
+::view-transition-group(vt-ring-3) {
+  z-index: 35;
+}
+::view-transition-group(vt-ring-4) {
+  z-index: 34;
+}
+::view-transition-group(vt-ring-5) {
+  z-index: 33;
+}
+::view-transition-group(vt-ring-6) {
+  z-index: 32;
+}
+::view-transition-group(vt-ring-7) {
+  z-index: 31;
+}
+
+::view-transition-old(*.vt-ring) {
+  display: none;
+}
+
+::view-transition-new(*.vt-ring) {
+  mix-blend-mode: normal;
+}
+
+/* プレイへ進む / もう一問：中心(0)から外へ順にフェードイン→フェードアウトの波が抜ける */
+html:active-view-transition-type(vt-in)::view-transition-new(vt-ring-0) {
+  animation: vt-ring-pulse var(--vt-ring-dur) ease-in-out calc(var(--vt-step) * 0) both;
+}
+html:active-view-transition-type(vt-in)::view-transition-new(vt-ring-1) {
+  animation: vt-ring-pulse var(--vt-ring-dur) ease-in-out calc(var(--vt-step) * 1) both;
+}
+html:active-view-transition-type(vt-in)::view-transition-new(vt-ring-2) {
+  animation: vt-ring-pulse var(--vt-ring-dur) ease-in-out calc(var(--vt-step) * 2) both;
+}
+html:active-view-transition-type(vt-in)::view-transition-new(vt-ring-3) {
+  animation: vt-ring-pulse var(--vt-ring-dur) ease-in-out calc(var(--vt-step) * 3) both;
+}
+html:active-view-transition-type(vt-in)::view-transition-new(vt-ring-4) {
+  animation: vt-ring-pulse var(--vt-ring-dur) ease-in-out calc(var(--vt-step) * 4) both;
+}
+html:active-view-transition-type(vt-in)::view-transition-new(vt-ring-5) {
+  animation: vt-ring-pulse var(--vt-ring-dur) ease-in-out calc(var(--vt-step) * 5) both;
+}
+html:active-view-transition-type(vt-in)::view-transition-new(vt-ring-6) {
+  animation: vt-ring-pulse var(--vt-ring-dur) ease-in-out calc(var(--vt-step) * 6) both;
+}
+html:active-view-transition-type(vt-in)::view-transition-new(vt-ring-7) {
+  animation: vt-ring-pulse var(--vt-ring-dur) ease-in-out calc(var(--vt-step) * 7) both;
+}
+
+/* タイトルへ戻る：外(n-1)から中心(0)へ順にフェードイン→フェードアウトの波が抜ける */
+html:active-view-transition-type(vt-out)::view-transition-new(vt-ring-0) {
+  animation: vt-ring-pulse var(--vt-ring-dur) ease-in-out calc(var(--vt-step) * (var(--vt-n) - 1)) both;
+}
+html:active-view-transition-type(vt-out)::view-transition-new(vt-ring-1) {
+  animation: vt-ring-pulse var(--vt-ring-dur) ease-in-out calc(var(--vt-step) * (var(--vt-n) - 2)) both;
+}
+html:active-view-transition-type(vt-out)::view-transition-new(vt-ring-2) {
+  animation: vt-ring-pulse var(--vt-ring-dur) ease-in-out calc(var(--vt-step) * (var(--vt-n) - 3)) both;
+}
+html:active-view-transition-type(vt-out)::view-transition-new(vt-ring-3) {
+  animation: vt-ring-pulse var(--vt-ring-dur) ease-in-out calc(var(--vt-step) * (var(--vt-n) - 4)) both;
+}
+html:active-view-transition-type(vt-out)::view-transition-new(vt-ring-4) {
+  animation: vt-ring-pulse var(--vt-ring-dur) ease-in-out calc(var(--vt-step) * (var(--vt-n) - 5)) both;
+}
+html:active-view-transition-type(vt-out)::view-transition-new(vt-ring-5) {
+  animation: vt-ring-pulse var(--vt-ring-dur) ease-in-out calc(var(--vt-step) * (var(--vt-n) - 6)) both;
+}
+html:active-view-transition-type(vt-out)::view-transition-new(vt-ring-6) {
+  animation: vt-ring-pulse var(--vt-ring-dur) ease-in-out calc(var(--vt-step) * (var(--vt-n) - 7)) both;
+}
+html:active-view-transition-type(vt-out)::view-transition-new(vt-ring-7) {
+  animation: vt-ring-pulse var(--vt-ring-dur) ease-in-out calc(var(--vt-step) * (var(--vt-n) - 8)) both;
+}
+
+@keyframes vt-root-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vt-ring-pulse {
+  0% {
+    opacity: 0;
+  }
+
+  42%,
+  58% {
+    opacity: 0.8;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}

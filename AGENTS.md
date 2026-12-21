@@ -12,6 +12,6 @@
 ## 構成
 
 - `packages/` … 小さなライブラリやツール。外から import / install して使う
-- `apps/` … GitHub Pages で配信するアプリ。今は [`apps/todo-demo/`](./apps/todo-demo) がある
+- `apps/` … GitHub Pages で配信するアプリ。今は [`apps/fire-radio/`](./apps/fire-radio) と [`apps/todo-demo/`](./apps/todo-demo) がある
 
 仕様の詳細は、各パッケージの `README.md` と実装を正とします。
