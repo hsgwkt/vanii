@@ -17,7 +17,7 @@ AI / 開発継続用のメモ。**対外ドキュメントは [`README.md`](./RE
 
 ```
 index.html
-vite.config.js    # base: './'、viteHtmlFlags（data-vite-* の処理）、eliiSource（elii/vite。ビルド時に elii(import.meta.url) を相対パスへ置換）。既定ポート 5174
+vite.config.js    # base: './'、viteHtmlFlags（data-vite-* の処理。エントリ解析前に order: 'pre' で適用）、eliiSource（elii/vite。ビルド時に elii(import.meta.url) を相対パスへ置換）。既定ポート 5174
 package.json
 tsconfig.json  # このパッケージだけの型検査。アンビエント型を他パッケージへ出さない
 assets/        # 画像・音源の置き場。images/ bgm/ se/ の 3 つ（詳細は ASSETS.md）
@@ -40,13 +40,14 @@ dev-tools/
   challenge-audit.js # チャレンジ候補のヒント成立を監査する試作ランナー
 src/
   types.d.ts      # アンビエント型。import せず名前をそのまま使う
-  main.js         # 本番ビルド時のみ SW 登録（?v=package.json の version）、共有 URL の反映、installDebug、App のマウント
+  main.js         # 本番ビルド時のみ SW 登録（?v=package.json の version）、共有 URL の反映、開発時のみデバッグモジュールを動的 import、App のマウント
   assets.js       # 画像・音源の入口。開発用は collectAssets が assets/ の一覧 HTML を辿る（公開時は publish:prepare が本番用モジュールに上書き）
   audio.js        # 音の再生口。sound のチャンネルと効果音 4 枠（click / place / start / clear）・BGM 2 枠（title / clear、プレイ中は無音）、設定音量の反映、activity のミュート、最初の入力で解決する activated の再 export を繋ぐ
   app/            # 画面横断の状態とルーティング
     ActivateOverlay.js # 初回アクセス時のアクティベート導線（PUSH TO TUNE IN）。画面全体を薄く暗くする淡い暗幕（タップでフェードアウト）＋下寄り 70% の角丸なし灰塗り白文字キャプション（矩形ごとゆっくり ON/OFF 点滅）。画面のタップ／キー入力は `sound` の常設リスナーが拾い、最初の入力イベントを受け付けた時点（`audio.js` が再 export する `activated`）で暗幕とキャプションが消え、画面中央から灰波紋 1 輪を広げて保留していた画面スタートを開始する。音が鳴らせるか（`ready`）は待たない。個別のクリック／キーハンドラは持たない。起動時は音が使えない前提なので常に生成される
     App.js        # 画面切り替え。route の変化を transition.js 経由で反映（遷移開始時に bgm.ch.stop(0, 0.3) で前の BGM をフェードアウト）し、画面インスタンスごとに 1 回だけ true になる ready（activated && !transitioning で発火、抜ける旧画面は戻さない）を Play / Title へ渡す。初回は ActivateOverlay を重ねる（activated は false で始まり、最初の入力と波紋のあとに true になる）。shell は持たない
-    debug.js      # デバッグ。全開放・リセットを window.__fireRadioDebug に生やす。main が install する
+    debug.js      # デバッグ。読み込まれると window.__fireRadioDebug に全開放・リセットを生やす。main が開発時だけ動的 import する
+    debug.test.js # 読み込み時に unlockAll / resetAll を生やすことを確認
     model.js      # global。route（history.state）、activated（初期値は false。ActivateOverlay が最初の入力後に true にする）、ヘルプの解放、進捗、途中経過の保存、プレイ履歴、設定（サポート表示・音量）の signal、goto、replayStage。起動時にヘルプ解放・進捗・途中経過・履歴を一度だけ型の形へ戻す。play は import しない
     share.js      # 共有 URL の生成、Web Share API（ステージ URL の shareStage。files 共有対応時は PNG カード添付＋URL を text 同梱、非対応時はテキスト＋URL へフォールバック。supportsImageShare で事前判定）、起動時の ?s= の復元
     transition.js # 画面遷移（View Transitions API）。行き先エリアの空色数に連動した同心円リング（淡→濃、farthest-corner 等分）を生成し、プレイ行き/もう一問は内→外、タイトル戻りは外→内で 360ms の波フェード（埋め切らない・最大不透明度 80%）＋画面クロスフェードを実行し、完了後にコールバックを呼ぶ
@@ -83,7 +84,7 @@ src/
     stages.test.js # マップ配置と条件の確認
     debug.js      # デバッグ用の全開放進捗・全ヘルプ ID。DOM を知らない
     debug.test.js # 全開放で全ステージが遊べ、ラベルが出ることを確認
-    progress.js   # 進捗の純関数。ステージ記録（clear・回数・初回年月日・ベストタイム）、全ステージコンプリート段階（completionLevel）／ステージタイム有無判定（hasStageTime：チュートリアルのみ無効）、条件評価、全エリア（tutorial 含む）共通の電波塔シグナル展開判定、隠れ／ロック／選択可、NEW とクリアの印、日付・時間整形
+    progress.js   # 進捗の純関数。空の進捗（emptyProgress）、ステージ記録（clear・回数・初回年月日・ベストタイム）、全ステージコンプリート段階（completionLevel）／ステージタイム有無判定（hasStageTime：チュートリアルのみ無効）、条件評価、全エリア（tutorial 含む）共通の電波塔シグナル展開判定、隠れ／ロック／選択可、NEW とクリアの印、日付・時間整形
     progress.test.js # 記録・ベストタイム更新規則・タイム有無・条件・表示状態の確認
     history.js    # プレイ履歴（交信ログ）の純関数。(stage, seed) の開始・クリア情報を最新先頭で保持（最大 1000 件、お気に入り保護）。デイリー向けにより良い記録だけ 1 行へ統合する recordBestClear（履歴と残した行を返す）と、クリア済み照合の findClearedEntry を持つ
     history.test.js # プレイ履歴の追記・クリア更新・デイリー最良統合・上限の確認
@@ -244,7 +245,7 @@ src/
 - `title` の保存 … `localStorage` の `fire-radio.saves` に `{ stages: { 'tutorial-1': { seed, assisted, elapsedMs, input } } }`。`input` は `{ cells, notes, secrets, undos }` で、`assisted` はアシストを使ったか、`elapsedMs` は実プレイ経過時間（タブ非表示・モーダル表示中は一時停止し、`visibilitychange` / `pagehide` / 離脱時にも既存保存へ書き戻す）。ステージキーごとに1件だけで同じステージは上書きし、シードごとには分けない。開始しただけでは保存せず、`Play` で履歴が変わった操作（置く・消す・メモ・秘密数字・元に戻す）のたびに保存する。ヒントを押したときも保存する（マスを示したかは問わず、履歴が空でも保存する）。サポート表示が最大でスートかマスを押してアシスト利用になったときは、そのステージの保存があれば `assisted` を更新する（保存がなければ作らない）。履歴が空に戻っても保存は消さない。プレイ開始時にステージキーとシードの合う保存があれば `input`・`assisted`・`elapsedMs` を復元し、合わなければ使わない。完成したらそのステージの保存を消す。「はじめから」は保存を消してから、通常の開始と同じシードで始める
 - プレイ履歴 … `localStorage` の `fire-radio.history` に `{ entries: [{ stage, seed, playedAt, clearedAt, assisted, elapsedMs, favorite }] }`。最新先頭で最大 1000 件保持し、超過時はお気に入り登録済みを残して古い非お気に入りから削る。チュートリアルは履歴へ記録しない。開いただけでは登録せず、途中保存が作られて再開可能になったタイミング（盤面操作・ヒント押下の `saveInput`）で未クリア記録を登録し、クリア時に同じ `(stage, seed)` の未クリア記録を上書き更新する。クリア画面（チュートリアル除く）の「お気に入り」ボタンからトグルでき、登録済みの行はログ左端にハートアイコンを表示する
 - `title` の条件 … エリアを開くとそのエリアの全ステージが現れ、`game/stages.js` の `requires` を満たすと選べる。満たさないステージはロック中（白抜き枠）で、未到達のエリアは入口の電波塔シグナルだけを出す。`clears` はクリア済みの総数。条件も記録もステージキーで書く。`A3` クリアで `B1` が電波塔になり、開くと `B1` が選べて `B1+` / `B2` がロック。`B3` クリアで `C1`、`C4` クリアで `D1`、`D2` クリアで `E1`。`E4` クリアで 6×6 の `F1`、`F4` クリアで `G1`、`G2` クリアで `H1`、`H2` クリアで `I1`、`I4` クリアでチャレンジの `Z1`〜`Z4` が開く。エリアのラベルは、そのエリアの最初のステージが見えたら出す
-- デバッグ … `main` が `installDebug` を呼び、`window.__fireRadioDebug` に `unlockAll()` と `resetAll()` を生やす。`unlockAll` は全ステージをクリア済み・全ヘルプを解放し、`resetAll` は進捗・ヘルプ・設定を初期化する。どちらも途中経過の保存を消して再読み込みし、タイトルのスナップショットを更新する。入口は開発者コンソールだけ
+- デバッグ … 開発時のみ `main` が `app/debug.js` を動的 import し、モジュールの読み込み時に `window.__fireRadioDebug` へ `unlockAll()` と `resetAll()` を生やす。本番ビルド（`import.meta.env.PROD`）では動的 import ごと除かれ、デバッグモジュールはバンドルされない。`import.meta.env` の無い素の開発サーバーでは `PROD` が undefined なので有効。`unlockAll` は全ステージをクリア済み・全ヘルプを解放し、`resetAll` は進捗・ヘルプ・設定を初期化する。どちらも途中経過の保存を消して再読み込みし、タイトルのスナップショットを更新する。入口は開発者コンソールだけ
 - カタログ … 4×4 は A はじまり（`A1`〜`A3`）、B バニラ（`B1`〜`B3`、各 3 段階 無印/`+`/`ex`）、C 黒と赤（`C1` 異色L1/L2、`C2` 同色L1/L2、`C3` 混合L2/L3、`C4` 同色数L1〜L3）、D 秘密（`D1` 秘密和、`D2` 不等号、各 3 段階）、E ミックス（`E1`〜`E4`、各 無印/`ex`）の 35 段。6×6 は F バニラ（`F1`〜`F4`、`F4` はナイト）、G 黒と赤（`G1`〜`G2`）、H 秘密（`H1`〜`H2`）、I ミックス（`I1`〜`I4`）の 32 段。Z チャレンジは `Z1`（ランダム4）、`Z2`（デイリー4）、`Z3`（ランダム6）、`Z4`（デイリー6）の 4 段。合計 71 段。ミックスは L1 を省略し、無印を L2、`ex` を L3 とする（内部 L1 は持つがマップに置かない）。4×4 の本編（`B`〜`D`）は段階 1 が 8 マス公開、段階 2 が 6 マス公開、ミックス（`E`）の無印が 4 マス公開（いずれも `tier 1–2` 上限）、最上位（`ex`）は `minCellCount` 0 の最大削減（`E1ex`〜`E4ex` は `tier 4` 固定）。6×6 は段階 1 が 27、段階 2 が 23（いずれも `tier 1–2` 上限）、最上位はすべて `minCellCount` 0（`G2ex` / `H2ex` は `tier 2–4`、`F4ex` は `tier 3–4`、`I` の `ex` は `tier 4` 固定）。6×6 のミックス（`I`）の L2 はすべて 8 マス公開（`tier 1–2`）、`ex` は 0。手がかり下限は 4×4 が 6（同色リンクのみの `C2` 系は 4）、6×6 が 12。ただし `F1`〜`F4` は 6、6×6 チャレンジは 8、`I1ex` / `I3ex` は 8、`I2ex` は 6、`I4ex` は 4、`G2ex` は 16、`H2ex` は 12。色マスは非色エリアの段階 1（`B1`〜`B3`、`D1`〜`D2`、`F1`〜`F4`、`H1`〜`H2`）に付ける。
 - `play` … プレイ。選択時は `goto('play', key, seed, review)`。戻るは `goto('title')`。未知のキーは先頭のステージで開く。Spec は `specAt`。デイリーの日付シードは `stageDeal` の `today`。クリア印の日付は、タイトルのポラロイドがクリア日（`clearDate`：初回クリア日、アシストなし昇格時のみ上書き）、プレイ画面（クリア直後・結果閲覧・シェアカード）はその問題をクリアした日。デイリー（`isDaily`）はクリア日・ログ・クリア印のいずれも常に盤面の日（`formatDailySeedDate(seed)`）を使い、当日セーブ一致時のみ再開扱いとし、`PLAY`・マップ 2 度押し・`RESTART` いずれも押下時点の現在日付でシード／当日判定を行う。未クリア行はログへ残さずクリア時のみ `recordBestClear` で同一 `(stage, seed)` をより良い記録（`clean` 優先・最速更新、お気に入り引継）1 行へ統合し、プレイ画面のクリア日時はその戻り値の行を使う。当日クリア済み時は `PLAY`／マップ 2 度押しで今日の結果閲覧を開き、`RESTART` で同じ当日問題を最初から再走できる。`spec` は生成後は不変。クリア済みログから開いたとき（`review != null`）は `puzzle.completed` を埋めたクリア状態で開き、波紋・押印・パッドの初回演出を省いて静かに表示し、進捗・履歴・セーブは変更しない。
 - 盤面と入力は history に載せない。プレイに入るたび（押下、戻る／進む、再読込）に `Play` を作り直し、キーの `Spec` とシードからダミーを置いて非同期生成する。ステージ名とシードの合う保存があれば入力を復元し、なければ本物の開始盤に戻す。選択、メモのオン、メモ、秘密数字、ヒントの表示、モーダルはそのとき捨てる。未解放のヘルプがあれば、そのページだけの導入モーダルを出してから解放する。盤の生成中はポラロイド内に `BoardSkeleton`（`TUNING...`）を出して操作段は非表示にし、生成に失敗したらモーダルは出さず `BoardSkeleton({ failed: true })`（赤バツ付き電波塔＋「問題の作成に失敗しました」）と `ErrorPad`（上下極薄ツートンの「マップへ」ボタン）へ切り替える

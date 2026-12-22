@@ -1,10 +1,9 @@
 /** @import { HistoryStateSignal } from "elii" */
 
 import { historyStateSignal, localStorageSignal, state } from 'elii';
-import { emptyProgress } from '../game/debug.js';
 import { normalizeHelpUnlock } from '../game/help.js';
 import { emptyHistory, normalizeHistory } from '../game/history.js';
-import { normalizeProgress } from '../game/progress.js';
+import { emptyProgress, normalizeProgress } from '../game/progress.js';
 import { emptySaves, normalizeSaves } from '../game/save.js';
 
 /** @type {HistoryStateSignal<RouteState>} */

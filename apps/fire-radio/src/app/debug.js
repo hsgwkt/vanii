@@ -1,5 +1,6 @@
-import { allHelpIds, allStageProgress, emptyProgress } from '../game/debug.js';
+import { allHelpIds, allStageProgress } from '../game/debug.js';
 import { emptyHistory } from '../game/history.js';
+import { emptyProgress } from '../game/progress.js';
 import { emptySaves } from '../game/save.js';
 import { helpUnlocked, history, progress, saves, settings } from './model.js';
 
@@ -35,11 +36,7 @@ function reload() {
   if (typeof location !== 'undefined') location.reload();
 }
 
-/**
- * ブラウザのコンソールから使うデバッグ入口を生やす。
- */
-export function installDebug() {
-  if (typeof window === 'undefined') return;
+if (typeof window !== 'undefined') {
   /** @type {any} */ (window).__fireRadioDebug = { unlockAll, resetAll };
   console.info('[fire-radio] debug: __fireRadioDebug.unlockAll() / resetAll()');
 }

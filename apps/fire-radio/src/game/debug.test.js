@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { allHelpIds, allStageProgress, emptyProgress } from './debug.js';
+import { allHelpIds, allStageProgress } from './debug.js';
 import { helpPages } from './help.js';
-import { completionLevel, isAreaOpened, stageState } from './progress.js';
+import { completionLevel, emptyProgress, isAreaOpened, stageState } from './progress.js';
 import { getStage, stageList, stageMap } from './stages.js';
 
 describe('debug data', () => {

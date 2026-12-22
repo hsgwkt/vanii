@@ -9,10 +9,13 @@ import { eliiSource } from 'elii/vite';
 function viteHtmlFlags() {
   return {
     name: 'vite-html-flags',
-    transformIndexHtml(html) {
-      return html
-        .replace(/<([a-zA-Z][\w-]*)\b[^>]*\bdata-vite-remove\b[^>]*>[\s\S]*?<\/\1>/g, '')
-        .replace(/<([a-zA-Z][\w-]*)\b[^>]*\bdata-vite-unwrap\b[^>]*>([\s\S]*?)<\/\1>/g, '$2');
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html) {
+        return html
+          .replace(/<([a-zA-Z][\w-]*)\b[^>]*\bdata-vite-remove\b[^>]*>[\s\S]*?<\/\1>/g, '')
+          .replace(/<([a-zA-Z][\w-]*)\b[^>]*\bdata-vite-unwrap\b[^>]*>([\s\S]*?)<\/\1>/g, '$2');
+      },
     },
   };
 }

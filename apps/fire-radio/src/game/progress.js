@@ -6,6 +6,14 @@
  */
 
 /**
+ * 進捗を空に戻す。
+ * @returns {Progress}
+ */
+export function emptyProgress() {
+  return { stages: {}, openedAreas: [], lastStage: null };
+}
+
+/**
  * @param {Progress} progress
  * @param {string} key
  * @returns {StageRecord}
@@ -115,7 +123,7 @@ export function clearCount(progress) {
  */
 export function normalizeProgress(value) {
   if (value == null || typeof value !== 'object' || Array.isArray(value)) {
-    return { stages: {}, openedAreas: [], lastStage: null };
+    return emptyProgress();
   }
   const source = /** @type {{ stages?: unknown, openedAreas?: unknown, lastStage?: unknown }} */ (value);
   const stagesOk = source.stages != null && typeof source.stages === 'object' && !Array.isArray(source.stages);

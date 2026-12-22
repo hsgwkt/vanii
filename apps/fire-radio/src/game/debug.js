@@ -19,11 +19,3 @@ export function allStageProgress(level = 'clean') {
   }
   return { stages, openedAreas: Object.keys(stageMap.areas), lastStage: null };
 }
-
-/**
- * 進捗を空に戻す。
- * @returns {Progress}
- */
-export function emptyProgress() {
-  return { stages: {}, openedAreas: [], lastStage: null };
-}
